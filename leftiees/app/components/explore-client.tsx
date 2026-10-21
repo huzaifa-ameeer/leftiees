@@ -7,19 +7,25 @@ import type { Product } from "@/lib/types";
 import FilterSidebar, { type Filters } from "./filter-sidebar";
 import ProductGrid from "./product-grid";
 
-export default function ExploreClient({ products }: { products: Product[] }) {
+export default function ExploreClient({
+  products,
+  initialWaists = [],
+}: {
+  products: Product[];
+  initialWaists?: number[];
+}) {
   const brands = useMemo(
     () => Array.from(new Set(products.map((product) => product.brand))).sort(),
     [products],
   );
 
-  const waistOptions = useMemo(
-    () =>
-      Array.from(
-        new Set(products.flatMap((product) => product.waists ?? [])),
-      ).sort((a, b) => a - b),
-    [products],
-  );
+  const waistOptions = useMemo(() => {
+    const available = new Set(
+      products.flatMap((product) => product.waists ?? []),
+    );
+    initialWaists.forEach((waist) => available.add(waist));
+    return Array.from(available).sort((a, b) => a - b);
+  }, [products, initialWaists]);
 
   const bounds = useMemo(() => {
     const prices = products.map((product) => product.price);
@@ -30,7 +36,7 @@ export default function ExploreClient({ products }: { products: Product[] }) {
     minPrice: bounds.min,
     maxPrice: bounds.max,
     brands: [],
-    waists: [],
+    waists: initialWaists,
     sort: "featured",
   });
 

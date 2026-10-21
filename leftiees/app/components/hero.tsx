@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
+import WaistSearch from "./waist-search";
+
 const SLIDES = [
   {
     src: "https://images.pexels.com/photos/7679454/pexels-photo-7679454.jpeg?auto=compress&cs=tinysrgb&w=900&h=1200&fit=crop",
@@ -62,6 +64,7 @@ export default function Hero() {
           Explore products
           <ArrowIcon />
         </Link>
+        <WaistSearch className="pt-1" />
       </div>
 
       <div className="flex w-full flex-col gap-5 lg:max-w-[460px] lg:justify-self-end">
