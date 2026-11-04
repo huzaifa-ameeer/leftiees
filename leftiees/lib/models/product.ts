@@ -38,6 +38,9 @@ const productSchema = new Schema<ProductFields>(
   { timestamps: true },
 );
 
+productSchema.index({ featured: 1, createdAt: -1 });
+productSchema.index({ createdAt: -1 });
+
 export const ProductModel: Model<ProductFields> =
   (mongoose.models.Product as Model<ProductFields> | undefined) ??
   mongoose.model<ProductFields>("Product", productSchema);

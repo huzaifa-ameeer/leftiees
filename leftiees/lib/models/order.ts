@@ -55,6 +55,8 @@ const orderSchema = new Schema<OrderFields>(
   { timestamps: true },
 );
 
+orderSchema.index({ createdAt: -1 });
+
 export const OrderModel: Model<OrderFields> =
   (mongoose.models.Order as Model<OrderFields> | undefined) ??
   mongoose.model<OrderFields>("Order", orderSchema);
