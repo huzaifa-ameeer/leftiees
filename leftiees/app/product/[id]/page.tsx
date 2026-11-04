@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import ProductDetail from "@/app/components/product-detail";
 import { getProductById } from "@/lib/products";
 
+export const revalidate = 60;
+
 export default async function ProductPage({
   params,
 }: PageProps<"/product/[id]">) {

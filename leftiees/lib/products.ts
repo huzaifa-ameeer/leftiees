@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import { unstable_cache } from "next/cache";
 
 import { ProductModel, type ProductFields } from "@/lib/models/product";
 import { connectToDatabase } from "@/lib/mongoose";
@@ -69,19 +70,41 @@ function sanitize(input: ProductInput): Partial<ProductFields> {
   return data;
 }
 
-export async function getProducts(): Promise<Product[]> {
+const CARD_FIELDS =
+  "name brand price oldPrice waists stock images featured createdAt";
+
+async function fetchProducts(): Promise<Product[]> {
   await connectToDatabase();
-  const docs = await ProductModel.find().sort({ createdAt: -1 });
+  const docs = await ProductModel.find()
+    .select(CARD_FIELDS)
+    .sort({ createdAt: -1 })
+    .lean();
   return docs.map(toProduct);
 }
 
-export async function getFeaturedProducts(): Promise<Product[]> {
+async function fetchFeaturedProducts(): Promise<Product[]> {
   await connectToDatabase();
   const docs = await ProductModel.find({ featured: true })
+    .select(CARD_FIELDS)
     .sort({ createdAt: -1 })
-    .limit(6);
+    .limit(6)
+    .lean();
   return docs.map(toProduct);
 }
+
+export const getProducts = unstable_cache(fetchProducts, ["products-all"], {
+  tags: ["products"],
+  revalidate: 300,
+});
+
+export const getFeaturedProducts = unstable_cache(
+  fetchFeaturedProducts,
+  ["products-featured"],
+  {
+    tags: ["products"],
+    revalidate: 300,
+  },
+);
 
 export async function getProductById(id: string): Promise<Product | null> {
   if (!mongoose.isValidObjectId(id)) return null;

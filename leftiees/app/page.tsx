@@ -3,7 +3,7 @@ import Hero from "./components/hero";
 import ProductGrid from "./components/product-grid";
 import { getFeaturedProducts } from "@/lib/products";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export default async function Home() {
   const featured = await getFeaturedProducts();

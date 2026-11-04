@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath, revalidateTag } from "next/cache";
 
 import { getAdminSession } from "@/lib/admin";
 import { createProduct, getProducts } from "@/lib/products";
@@ -34,5 +35,8 @@ export async function POST(request: Request) {
   }
 
   const product = await createProduct(body);
+  revalidateTag("products", { expire: 0 });
+  revalidatePath("/");
+  revalidatePath("/explore");
   return NextResponse.json({ product }, { status: 201 });
 }

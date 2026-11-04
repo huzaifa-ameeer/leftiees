@@ -3,7 +3,7 @@ import { isValidWaist } from "@/lib/waist";
 
 import ExploreClient from "../components/explore-client";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export default async function Explore({ searchParams }: PageProps<"/explore">) {
   const products = await getProducts();

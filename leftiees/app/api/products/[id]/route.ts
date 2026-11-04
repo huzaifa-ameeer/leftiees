@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath, revalidateTag } from "next/cache";
 
 import { getAdminSession } from "@/lib/admin";
 import {
@@ -46,6 +47,10 @@ export async function PATCH(
   if (!product) {
     return NextResponse.json({ error: "Not found" }, { status: 404 });
   }
+  revalidateTag("products", { expire: 0 });
+  revalidatePath("/");
+  revalidatePath("/explore");
+  revalidatePath("/product/[id]", "page");
   return NextResponse.json({ product });
 }
 
@@ -64,5 +69,9 @@ export async function DELETE(
   if (!deleted) {
     return NextResponse.json({ error: "Not found" }, { status: 404 });
   }
+  revalidateTag("products", { expire: 0 });
+  revalidatePath("/");
+  revalidatePath("/explore");
+  revalidatePath("/product/[id]", "page");
   return NextResponse.json({ ok: true });
 }
