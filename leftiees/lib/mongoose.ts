@@ -29,6 +29,11 @@ export async function connectToDatabase(): Promise<typeof mongoose> {
     cached.promise = mongoose.connect(mongoUri, {
       bufferCommands: false,
       dbName: process.env.MONGO_DB_NAME ?? "leftiees",
+      maxPoolSize: 10,
+      minPoolSize: 0,
+      serverSelectionTimeoutMS: 10_000,
+      connectTimeoutMS: 10_000,
+      maxIdleTimeMS: 30_000,
     });
   }
 
